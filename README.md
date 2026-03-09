@@ -19,6 +19,6 @@ The Fullstack Developer Path aims to teach you everything you need to become a J
 Happy Coding!
 
 ## Stretch Goals
-- Display remaining guesses count
+- ✅ Display remaining guesses count
 - Render some "anti-confetti" effect when game is lost
-- Set a timer; you lose if it runs out
+- ✅ Set a timer; you lose if it runs out

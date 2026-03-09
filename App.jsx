@@ -1,27 +1,15 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { clsx } from "clsx"
 import { languages } from "./languages"
 import { getFarewellText, getRandomWord } from "./utils"
 import Confetti from "react-confetti"
 
-/**
- * Backlog:
- * 
- * ✅ Farewell messages in status section
- * ✅ Disable the keyboard when the game is over
- * ✅ Fix a11y issues
- * ✅ Choose a random word from a list of words
- * ✅ Make the New Game button reset the game
- * ✅ Reveal what the word was if the user loses the game
- * ✅ Confetti drop when the user wins
- * 
- * Challenge: 🎊🎊🎊🎊🎊
- */
-
 export default function AssemblyEndgame() {
     // State values
     const [currentWord, setCurrentWord] = useState(() => getRandomWord())
     const [guessedLetters, setGuessedLetters] = useState([])
+    const [remainingTime, setRemainingTime] = useState(60)
+    const [gameStatus, setGameStatus] = useState(null)
 
     // Derived values
     const numGuessesLeft = languages.length - 1
@@ -29,13 +17,28 @@ export default function AssemblyEndgame() {
         guessedLetters.filter(letter => !currentWord.includes(letter)).length
     const isGameWon =
         currentWord.split("").every(letter => guessedLetters.includes(letter))
-    const isGameLost = wrongGuessCount >= numGuessesLeft
-    const isGameOver = isGameWon || isGameLost
+    const isGameLost = wrongGuessCount >= numGuessesLeft || remainingTime <= 0
+    const isGameOver = isGameWon || isGameLost || remainingTime <= 0
     const lastGuessedLetter = guessedLetters[guessedLetters.length - 1]
     const isLastGuessIncorrect = lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
 
     // Static values
     const alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+    useEffect(() => {
+        if (remainingTime <= 0 || isGameOver) return
+
+        const interval = setInterval(
+            () => setRemainingTime(prevTime => prevTime - 1), 
+            1000
+        )
+
+        return () => clearInterval(interval)
+    }, [remainingTime])
+
+    useEffect(() => {
+        setGameStatus(renderGameStatus())
+    }, [guessedLetters, remainingTime <= 0])
 
     function addGuessedLetter(letter) {
         setGuessedLetters(prevLetters =>
@@ -48,6 +51,7 @@ export default function AssemblyEndgame() {
     function startNewGame() {
         setCurrentWord(getRandomWord())
         setGuessedLetters([])
+        setRemainingTime(60)
     }
 
     const languageElements = languages.map((lang, index) => {
@@ -147,7 +151,20 @@ export default function AssemblyEndgame() {
                         numberOfPieces={1000}
                     />
             }
+            {
+                isGameLost &&
+                    <Confetti
+                        recycle={false}
+                        numberOfPieces={200}
+                        gravity={0.3}
+                        colors={['#BA2A2A', '#EC5D49', '#8B0000', '#4A4A4A', '#2C2C2C']}
+                    />
+            }
             <header>
+                <div>
+                    <p>Guesses Left: {numGuessesLeft - wrongGuessCount}</p>
+                    <p className="duration">Time Remaining: {remainingTime}</p>
+                </div>
                 <h1>Assembly: Endgame</h1>
                 <p>Guess the word within 8 attempts to keep the
                 programming world safe from Assembly!</p>
@@ -158,7 +175,7 @@ export default function AssemblyEndgame() {
                 role="status"
                 className={gameStatusClass}
             >
-                {renderGameStatus()}
+                {gameStatus}
             </section>
 
             <section className="language-chips">
