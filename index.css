@@ -191,3 +191,27 @@ button.new-game {
     white-space: nowrap;
     border: 0;
 }
+
+footer.footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #8E8E8E;
+}
+
+footer.footer a {
+    color: #11B5E5;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer.footer a:hover {
+    color: #0E95C0;
+    text-decoration: underline;
+}
+
+footer.footer .separator {
+    margin: 0 12px;
+    color: #8E8E8E;
+}

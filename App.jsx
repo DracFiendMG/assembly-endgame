@@ -214,6 +214,16 @@ export default function AssemblyEndgame() {
                     className="new-game"
                     onClick={startNewGame}
                 >New Game</button>}
+            
+            <footer className="footer">
+                <a href="https://github.com/DracFiendMG/assembly-endgame" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span className="separator">|</span>
+                <a href="https://www.linkedin.com/in/sreeram-17ba861a4/" target="_blank" rel="noopener noreferrer">
+                    LinkedIn Profile
+                </a>
+            </footer>
         </main>
     )
 }
