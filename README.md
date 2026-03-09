@@ -20,5 +20,5 @@ Happy Coding!
 
 ## Stretch Goals
 - ✅ Display remaining guesses count
-- Render some "anti-confetti" effect when game is lost
+- ✅ Render some "anti-confetti" effect when game is lost
 - ✅ Set a timer; you lose if it runs out
